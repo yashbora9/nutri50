@@ -1,17 +1,10 @@
 import { Tabs } from 'expo-router';
 import { Text, View } from 'react-native';
 
-function TabIcon({ name, focused }: { name: string; focused: boolean }) {
-  const icons: Record<string, string> = {
-    index: '🏠',
-    meals: '🍽️',
-    plan: '📅',
-    profile: '👤',
-  };
-
+function TabIcon({ emoji }: { emoji: string }) {
   return (
-    <View style={{ alignItems: 'center', justifyContent: 'center' }}>
-      <Text style={{ fontSize: 22 }}>{icons[name] || '•'}</Text>
+    <View style={{ alignItems: 'center', justifyContent: 'center', paddingTop: 8 }}>
+      <Text style={{ fontSize: 26 }}>{emoji}</Text>
     </View>
   );
 }
@@ -22,46 +15,40 @@ export default function TabLayout() {
       screenOptions={{
         headerShown: false,
         tabBarActiveTintColor: '#6B8E6B',
-        tabBarInactiveTintColor: '#888',
+        tabBarInactiveTintColor: '#999',
         tabBarStyle: {
-          backgroundColor: '#FAFAF8',
+          backgroundColor: '#fff',
+          borderTopWidth: 1,
           borderTopColor: '#eee',
-          height: 85,
-          paddingTop: 8,
-          paddingBottom: 25,
+          height: 90,
+          paddingBottom: 20,
+          paddingTop: 10,
         },
         tabBarLabelStyle: {
-          fontSize: 12,
-          fontWeight: '500',
+          fontSize: 14,
+          fontWeight: '600',
         },
       }}
     >
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
-          tabBarIcon: ({ focused }) => <TabIcon name="index" focused={focused} />,
+          title: 'Heute',
+          tabBarIcon: () => <TabIcon emoji="🏠" />,
         }}
       />
       <Tabs.Screen
         name="meals"
         options={{
-          title: 'Meals',
-          tabBarIcon: ({ focused }) => <TabIcon name="meals" focused={focused} />,
-        }}
-      />
-      <Tabs.Screen
-        name="plan"
-        options={{
-          title: 'Plan',
-          tabBarIcon: ({ focused }) => <TabIcon name="plan" focused={focused} />,
+          title: 'Mahlzeiten',
+          tabBarIcon: () => <TabIcon emoji="🍽️" />,
         }}
       />
       <Tabs.Screen
         name="profile"
         options={{
-          title: 'Profile',
-          tabBarIcon: ({ focused }) => <TabIcon name="profile" focused={focused} />,
+          title: 'Profil',
+          tabBarIcon: () => <TabIcon emoji="👤" />,
         }}
       />
     </Tabs>

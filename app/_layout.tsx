@@ -10,17 +10,11 @@ export default function RootLayout() {
         <Stack.Screen name="(tabs)" />
         <Stack.Screen 
           name="onboarding" 
-          options={{ 
-            presentation: 'fullScreenModal',
-            animation: 'slide_from_bottom',
-          }} 
+          options={{ presentation: 'modal' }} 
         />
         <Stack.Screen 
           name="meal/[id]" 
-          options={{ 
-            presentation: 'card',
-            animation: 'slide_from_right',
-          }} 
+          options={{ presentation: 'card' }} 
         />
       </Stack>
     </AppProvider>
