@@ -1,0 +1,37 @@
+{
+  "expo": {
+    "name": "Nutri50+",
+    "slug": "nutri50",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "scheme": "nutri50",
+    "platforms": ["ios", "android", "web"],
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#6B8E6B"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.nutri50.app"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#6B8E6B"
+      },
+      "edgeToEdgeEnabled": true,
+      "package": "com.nutri50.app"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router"
+    ]
+  }
+}
